@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия Анны — панель управления</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f6f1e8'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' fill='%23a8875a' text-anchor='middle'%3E%D0%90%D0%9D%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ============ ВХОД ============ -->
+<div class="login" id="login">
+  <div class="login-bg" aria-hidden="true">
+    <span class="login-word">ANNA</span>
+  </div>
+  <form class="login-card" id="loginForm" autocomplete="on">
+    <div class="login-mark">АН</div>
+    <p class="login-kicker">Панель управления</p>
+    <h1>Студия Анны</h1>
+    <p class="login-sub">Введите пароль, чтобы управлять сайтом</p>
+    <label class="field">
+      <span>Пароль</span>
+      <input type="password" id="pass" placeholder="••••••••" autocomplete="current-password" required>
+    </label>
+    <p class="login-err" id="loginErr"></p>
+    <button class="btn btn-gold btn-block" type="submit" id="loginBtn">Войти</button>
+    <p class="login-foot">Доступ только для мастера</p>
+  </form>
+</div>
+
+<!-- ============ ПРИЛОЖЕНИЕ ============ -->
+<div class="app hidden" id="app">
+
+  <aside class="side">
+    <div class="side-head">
+      <span class="side-mark">АН</span>
+      <div>
+        <b>Студия Анны</b>
+        <i>Управление сайтом</i>
+      </div>
+    </div>
+
+    <nav class="side-nav">
+      <button class="nav-btn on" data-view="dash">
+        <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 8h6V4h-6z"/></svg>
+        <span>Обзор</span>
+      </button>
+      <button class="nav-btn" data-view="leads">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>
+        <span>Заявки</span>
+        <em class="nav-badge hidden" id="newBadge">0</em>
+      </button>
+      <button class="nav-btn" data-view="price">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <span>Прайс</span>
+      </button>
+      <button class="nav-btn" data-view="texts">
+        <svg viewBox="0 0 24 24"><path d="M5 6h14M5 11h14M5 16h9"/></svg>
+        <span>Тексты</span>
+      </button>
+      <button class="nav-btn" data-view="photos">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg>
+        <span>Фото</span>
+      </button>
+      <button class="nav-btn" data-view="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+        <span>Настройки</span>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <a class="side-site" href="https://anna-lashes-beige.surge.sh" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 4H5v15h15v-5"/></svg>
+        Открыть сайт
+      </a>
+      <button class="side-exit" id="exitBtn">Выйти</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ---- ОБЗОР ---- -->
+    <section class="view on" id="view-dash">
+      <header class="view-head">
+        <div>
+          <p class="kicker">Обзор</p>
+          <h1>Добрый день, Анна</h1>
+          <p class="view-sub">Здесь всё, что происходит с сайтом: заявки, цены, тексты и фото.</p>
+        </div>
+        <div class="view-date" id="today"></div>
+      </header>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Всего заявок</span>
+          <b id="statAll">—</b>
+          <i>за всё время</i>
+        </div>
+        <div class="stat stat-accent">
+          <span class="stat-label">Новые</span>
+          <b id="statNew">—</b>
+          <i>ждут ответа</i>
+        </div>
+        <div class="stat">
+          <span class="stat-label">За сегодня</span>
+          <b id="statToday">—</b>
+          <i>новых обращений</i>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Услуг в прайсе</span>
+          <b id="statPrice">—</b>
+          <i>позиций на сайте</i>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Последние заявки</h2>
+            <button class="link-btn" data-goto="leads">Все заявки →</button>
+          </div>
+          <div id="dashLeads" class="dash-leads"></div>
+        </div>
+
+        <div class="panel panel-side">
+          <div class="panel-head"><h2>Быстрые действия</h2></div>
+          <div class="quick">
+            <button class="quick-btn" data-goto="price">
+              <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+              <span><b>Изменить цены</b><i>прайс на сайте</i></span>
+            </button>
+            <button class="quick-btn" data-goto="photos">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg>
+              <span><b>Обновить фото</b><i>работы и кабинет</i></span>
+            </button>
+            <button class="quick-btn" data-goto="texts">
+              <svg viewBox="0 0 24 24"><path d="M5 6h14M5 11h14M5 16h9"/></svg>
+              <span><b>Поправить тексты</b><i>о мастере, контакты</i></span>
+            </button>
+            <a class="quick-btn" href="https://anna-lashes-beige.surge.sh" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 4H5v15h15v-5"/></svg>
+              <span><b>Посмотреть сайт</b><i>как видят клиенты</i></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Как это работает</h2>
+        </div>
+        <div class="steps">
+          <div class="step"><i>01</i><b>Меняете</b><p>Правите цены, тексты или фото на этой странице.</p></div>
+          <div class="step"><i>02</i><b>Сохраняете</b><p>Нажимаете «Сохранить» — изменения уходят на сервер.</p></div>
+          <div class="step"><i>03</i><b>Сайт обновлён</b><p>Клиенты видят новое сразу, обновлять ничего не нужно.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- ЗАЯВКИ ---- -->
+    <section class="view" id="view-leads">
+      <header class="view-head">
+        <div>
+          <p class="kicker">Заявки</p>
+          <h1>Записи клиентов</h1>
+          <p class="view-sub">Каждая заявка с формы сайта. После звонка отметьте её обработанной.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-ghost" id="csvBtn">Выгрузить в Excel</button>
+          <button class="btn btn-ghost" id="refreshBtn">Обновить</button>
+        </div>
+      </header>
+
+      <div class="tabs">
+        <button class="tab on" data-filter="all">Все <i id="cntAll">0</i></button>
+        <button class="tab" data-filter="new">Новые <i id="cntNew">0</i></button>
+        <button class="tab" data-filter="done">Обработанные <i id="cntDone">0</i></button>
+      </div>
+
+      <div class="panel panel-flush">
+        <div class="leads-wrap">
+          <table class="leads">
+            <thead>
+              <tr>
+                <th>Клиент</th>
+                <th>Услуга</th>
+                <th>Дата</th>
+                <th>Комментарий</th>
+                <th>Получена</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="leadsBody"></tbody>
+          </table>
+          <div class="empty hidden" id="leadsEmpty">
+            <span>АН</span>
+            <b>Заявок пока нет</b>
+            <p>Как только клиент заполнит форму на сайте, запись появится здесь.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- ПРАЙС ---- -->
+    <section class="view" id="view-price">
+      <header class="view-head">
+        <div>
+          <p class="kicker">Прайс</p>
+          <h1>Услуги и цены</h1>
+          <p class="view-sub">Название, примечание и цена. Пустая цена — покажем «бесплатно».</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-ghost" id="priceReset">Вернуть исходный</button>
+          <button class="btn btn-gold" id="priceSave">Сохранить</button>
+        </div>
+      </header>
+
+      <div class="panel">
+        <div class="price-rows" id="priceRows"></div>
+        <button class="add-row" id="priceAdd">+ Добавить услугу</button>
+      </div>
+      <p class="helper">Снятие с наращиванием и фианиты оставьте с пустой ценой — на сайте будет «бесплатно».</p>
+    </section>
+
+    <!-- ---- ТЕКСТЫ ---- -->
+    <section class="view" id="view-texts">
+      <header class="view-head">
+        <div>
+          <p class="kicker">Тексты</p>
+          <h1>Содержание страницы</h1>
+          <p class="view-sub">Заголовок, описание и контакты. Пишите так, как говорите с клиентом.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-gold" id="textsSave">Сохранить</button>
+        </div>
+      </header>
+
+      <div class="panel">
+        <div class="form-grid">
+          <label class="field span2">
+            <span>Заголовок — каждая строка с новой строки</span>
+            <textarea id="tHero" rows="3" placeholder="Ресницы,&#10;которые делают&#10;под тебя"></textarea>
+          </label>
+          <label class="field span2">
+            <span>Описание под заголовком</span>
+            <textarea id="tLead" rows="4"></textarea>
+          </label>
+          <label class="field">
+            <span>Телефон</span>
+            <input id="tPhone" placeholder="+7 938 430-04-55">
+          </label>
+          <label class="field">
+            <span>Ссылка на ВК (группа)</span>
+            <input id="tVk" placeholder="https://vk.com/club236104684">
+          </label>
+          <label class="field">
+            <span>Адрес / район</span>
+            <input id="tAddress" placeholder="Краснодар, район Мачуги">
+          </label>
+          <label class="field span2">
+            <span>Блок «О мастере»</span>
+            <textarea id="tAbout" rows="6"></textarea>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- ФОТО ---- -->
+    <section class="view" id="view-photos">
+      <header class="view-head">
+        <div>
+          <p class="kicker">Фото</p>
+          <h1>Галерея и кабинет</h1>
+          <p class="view-sub">Нажмите на слот, чтобы заменить фото. Файл сожмётся автоматически.</p>
+        </div>
+      </header>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Главное фото</h2></div>
+        <div class="slot-grid slot-grid-hero" id="heroSlots"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Работы</h2>
+          <span class="panel-hint">14 работ и цветные · порядок как на сайте</span>
+        </div>
+        <div class="slot-grid" id="workSlots"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Кабинет</h2>
+          <span class="panel-hint">4 слота</span>
+        </div>
+        <div class="slot-grid slot-grid-room" id="roomSlots"></div>
+      </div>
+    </section>
+
+    <!-- ---- НАСТРОЙКИ ---- -->
+    <section class="view" id="view-settings">
+      <header class="view-head">
+        <div>
+          <p class="kicker">Настройки</p>
+          <h1>Подключение</h1>
+          <p class="view-sub">Техническая информация. Менять ничего не нужно.</p>
+        </div>
+      </header>
+
+      <div class="panel">
+        <div class="set-row">
+          <div><b>Адрес сайта</b><i>страница для клиентов</i></div>
+          <code>anna-lashes-beige.surge.sh</code>
+        </div>
+        <div class="set-row">
+          <div><b>Сервер заявок</b><i>хранилище данных</i></div>
+          <code id="apiHost">—</code>
+          <span class="dot" id="apiDot"></span>
+        </div>
+        <div class="set-row">
+          <div><b>Последнее сохранение</b><i>контента</i></div>
+          <code id="lastSave">—</code>
+        </div>
+        <div class="set-row">
+          <div><b>Сессия</b><i>действует 7 дней</i></div>
+          <button class="btn btn-ghost btn-sm" id="logoutBtn">Выйти из панели</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Что можно делать</h2></div>
+        <ul class="check-list">
+          <li>Менять цены и названия услуг — сразу на сайте</li>
+          <li>Править заголовок, описание и контакты</li>
+          <li>Заменять фото работ и кабинета</li>
+          <li>Смотреть заявки с формы и отмечать обработанные</li>
+          <li>Выгружать заявки в Excel</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-card">
+    <button class="modal-x" id="modalX">×</button>
+    <h2 id="modalTitle">Загрузка фото</h2>
+    <p class="modal-sub" id="modalSub">Выберите файл — он сожмётся и сохранится.</p>
+    <div class="dropper" id="dropper">
+      <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 17v2h16v-2"/></svg>
+      <b>Перетащите фото сюда</b>
+      <span>или нажмите, чтобы выбрать</span>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+    </div>
+    <div class="preview hidden" id="preview">
+      <img id="previewImg" alt="">
+      <div class="preview-meta" id="previewMeta"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalReset">Вернуть исходное</button>
+      <button class="btn btn-gold" id="modalSave" disabled>Сохранить фото</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
